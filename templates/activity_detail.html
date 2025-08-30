@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}{{ activity.title }}{% endblock %}
+{% block content %}
+<h1>{{ activity.title }}</h1>
+<p>{{ activity.description }}</p>
+
+<div class="bar">
+  <div>投票时间：{{ activity.vote_start|date:"Y-m-d H:i" }} ~ {{ activity.vote_end|date:"m-d H:i" }}</div>
+  <div class="countdown" data-end="{{ activity.vote_end|date:'U' }}"></div>
+  {% if activity.in_submit_window %}
+    <a class="btn" href="{% url 'submission_create' activity.id %}">提交作品</a>
+  {% endif %}
+  {% if activity.is_frozen %}
+    <span class="muted">已冻结榜单</span>
+  {% endif %}
+  
+</div>
+
+<div id="grid" class="masonry">
+  {% for s in submissions %}
+    {% include "partials/submission_card.html" with s=s %}
+  {% empty %}
+    <p>暂无作品</p>
+  {% endfor %}
+  </div>
+{% endblock %}
+{% block scripts %}
+<script>PC.initCountdownAll();</script>
+{% endblock %}

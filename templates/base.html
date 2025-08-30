@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{% block title %}投票活动{% endblock %}</title>
+  <link rel="stylesheet" href="/static/css/styles.css" />
+  {% load static %}
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="/" class="logo">PhotoContest</a>
+      <nav></nav>
+    </div>
+  </header>
+
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- 抽屉 -->
+  <div id="drawer" class="drawer hidden">
+    <div class="drawer-content">
+      <button class="drawer-close" onclick="PC.closeDrawer()">×</button>
+      <div id="drawer-body"></div>
+    </div>
+    <div class="drawer-mask" onclick="PC.closeDrawer()"></div>
+  </div>
+
+  <script src="/static/js/main.js"></script>
+  {% block scripts %}{% endblock %}
+</body>
+<!--
+  为了 CSRF：Django 会通过 cookie 发送 csrftoken。POST 时 main.js 会读取。
+-->
+</html>

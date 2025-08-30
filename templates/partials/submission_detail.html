@@ -1,0 +1,8 @@
+<div class="detail">
+  <img class="detail-image" src="{{ s.image.url }}" alt="{{ s.title }}">
+  <h3>{{ s.title }}</h3>
+  {% if s.author_name %}<p>作者：{{ s.author_name }}</p>{% endif %}
+  {% if s.description %}<p>{{ s.description }}</p>{% endif %}
+  <p>当前点赞：{{ s.likes_count }}</p>
+  <div class="muted">联系方式仅后台可见</div>
+</div>

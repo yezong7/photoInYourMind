@@ -1,0 +1,40 @@
+:root {
+  --primary: #0d6efd;
+  --secondary: #6c757d;
+  --bg: #f8f9fa;
+  --text: #212529;
+}
+* { box-sizing: border-box; }
+body { margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial; color: var(--text); background: var(--bg); }
+.container { max-width: 1080px; margin: 0 auto; padding: 1rem; }
+.site-header { background: #fff; border-bottom: 1px solid #eee; }
+.logo { font-weight: 700; text-decoration: none; color: var(--text); }
+
+.btn { background: var(--primary); border: none; color: #fff; padding: 0.5rem 0.75rem; border-radius: 6px; cursor: pointer; }
+.btn:hover { opacity: 0.9; }
+.btn-secondary { background: var(--secondary); }
+.muted { color: #666; font-size: 0.9rem; }
+
+.activity-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; }
+.activity-card { background:#fff; border:1px solid #eee; border-radius:8px; padding:1rem; }
+.times { color:#555; font-size:0.9rem; margin:0.5rem 0; }
+.bar { display:flex; gap:1rem; align-items:center; justify-content:space-between; margin: 0.5rem 0 1rem; }
+
+.masonry { column-count: 1; column-gap: 1rem; }
+@media (min-width: 640px) { .masonry { column-count: 2; } }
+@media (min-width: 980px) { .masonry { column-count: 3; } }
+.card { break-inside: avoid; background: #fff; border:1px solid #eee; border-radius: 8px; margin: 0 0 1rem; overflow: hidden; }
+.card-image img { width: 100%; display: block; }
+.card-body { padding: 0.75rem; }
+.card-title { font-weight: 600; margin-bottom: 0.5rem; }
+.card-actions { display:flex; gap: 0.5rem; }
+
+.drawer { position: fixed; inset:0; display:none; }
+.drawer.hidden { display:none; }
+.drawer .drawer-mask { position:absolute; inset:0; background: rgba(0,0,0,0.3); }
+.drawer .drawer-content { position:absolute; right:0; top:0; height:100%; width: min(520px, 100%); background:#fff; box-shadow: -2px 0 8px rgba(0,0,0,0.1); padding: 1rem; overflow:auto; }
+.drawer-close { position:absolute; right:0.5rem; top:0.5rem; border:none; background:transparent; font-size:1.5rem; cursor:pointer; }
+.detail-image { width:100%; border-radius: 6px; margin-bottom: 0.5rem; }
+
+.form .form-row { margin-bottom: 0.75rem; }
+.form input[type="text"], .form textarea, .form input[type="file"] { width: 100%; padding: 0.5rem; border:1px solid #ddd; border-radius:6px; }

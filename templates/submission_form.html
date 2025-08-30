@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}提交作品 - {{ activity.title }}{% endblock %}
+{% block content %}
+<h2>提交作品 - {{ activity.title }}</h2>
+<form method="post" enctype="multipart/form-data" class="form">
+  {% csrf_token %}
+  <div class="form-row">{{ form.title.label_tag }} {{ form.title }}</div>
+  <div class="form-row">{{ form.author_name.label_tag }} {{ form.author_name }}</div>
+  <div class="form-row">{{ form.description.label_tag }} {{ form.description }}</div>
+  <div class="form-row">{{ form.contact.label_tag }} {{ form.contact }}</div>
+  <div class="form-row">{{ form.image.label_tag }} {{ form.image }}</div>
+  <div id="cropper" class="cropper hidden">
+    <canvas id="cropper-canvas" data-max-side="{{ settings.CONTEST_MAX_IMAGE_SIDE }}"></canvas>
+    <div class="muted">可拖拽调整裁剪框；如不操作将默认居中裁剪/等比压缩至 2K</div>
+  </div>
+
+  <!-- 隐藏裁剪字段（与表单字段对应） -->
+  {{ form.crop_x.as_hidden }}
+  {{ form.crop_y.as_hidden }}
+  {{ form.crop_w.as_hidden }}
+  {{ form.crop_h.as_hidden }}
+
+  <div class="form-row">
+    {{ form.captcha_question }}
+  </div>
+  <div class="form-row">
+    {{ form.captcha_answer.label_tag }} {{ form.captcha_answer }}
+  </div>
+
+  <button class="btn" type="submit">提交审核</button>
+</form>
+<p class="muted">提示：图片 ≤ {{ settings.CONTEST_MAX_IMAGE_MB }}MB；最长边 ≤ {{ settings.CONTEST_MAX_IMAGE_SIDE }}px；联系方式仅后台可见。</p>
+{% endblock %}
+{% block scripts %}
+<script>
+  if (window.PC && PC.initCropper) {
+    PC.initCropper({
+      inputSelector: 'input[type=file][name=image]',
+      canvasSelector: '#cropper-canvas',
+      hiddenFields: { x: 'id_crop_x', y: 'id_crop_y', w: 'id_crop_w', h: 'id_crop_h' }
+    });
+  }
+  </script>
+{% endblock %}

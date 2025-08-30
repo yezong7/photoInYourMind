@@ -1,0 +1,15 @@
+<div class="card">
+  <div class="card-image">
+    <img src="{{ s.image.url }}" alt="{{ s.title }}" loading="lazy">
+  </div>
+  <div class="card-body">
+    <div class="card-title">{{ s.title }}</div>
+    <div class="meta">
+      <span>👍 <span id="likes-{{ s.id }}">{{ s.likes_count }}</span></span>
+    </div>
+    <div class="card-actions">
+      <button class="btn btn-like" data-id="{{ s.id }}">点赞/取消</button>
+      <button class="btn btn-secondary btn-detail" data-id="{{ s.id }}">查看详情</button>
+    </div>
+  </div>
+</div>

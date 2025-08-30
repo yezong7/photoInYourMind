@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}活动列表{% endblock %}
+{% block content %}
+<h1>活动列表</h1>
+<div class="activity-list">
+  {% for a in activities %}
+    <div class="activity-card">
+      <h3><a href="{% url 'activity_detail' a.id %}">{{ a.title }}</a></h3>
+      <p>{{ a.description|default:"" }}</p>
+      <div class="times">
+        报名：{{ a.submit_start|date:"Y-m-d H:i" }} ~ {{ a.submit_end|date:"m-d H:i" }}<br>
+        投票：{{ a.vote_start|date:"Y-m-d H:i" }} ~ {{ a.vote_end|date:"m-d H:i" }}
+      </div>
+      <div class="countdown" data-end="{{ a.vote_end|date:'U' }}"></div>
+      <div class="actions">
+        {% if a.in_submit_window %}
+          <a class="btn" href="{% url 'submission_create' a.id %}">提交作品</a>
+        {% else %}
+          <span class="muted">当前不在报名时间</span>
+        {% endif %}
+        <a class="btn btn-secondary" href="{% url 'activity_detail' a.id %}">进入投票</a>
+      </div>
+    </div>
+  {% empty %}
+    <p>暂无活动</p>
+  {% endfor %}
+  </div>
+{% endblock %}
+{% block scripts %}
+<script>PC.initCountdownAll();</script>
+{% endblock %}
