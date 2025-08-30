@@ -1,4 +1,4 @@
-# PhotoContest (Django)
+# photoInYourMind (Django)
 
 功能：多活动、仅点赞、匿名(含验证码)+限流、自定义奖项区间、瀑布流+详情抽屉、后台审核、倒计时与榜单冻结。
 
@@ -24,5 +24,6 @@
 - 投票在活动投票窗口内开放；匿名+验证码（简单算术）+基础限流（每分钟默认30次）。
 - 截止后可在 /freeze/<activity_id>/ 或使用命令行冻结：
   - python manage.py freeze_activity <activity_id>
+
 
 可配置项见 photocontest/settings.py 注释。
